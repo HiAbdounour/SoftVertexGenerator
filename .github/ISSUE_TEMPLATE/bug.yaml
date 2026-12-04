@@ -1,0 +1,46 @@
+name: "Report de bug"
+description: À utiliser pour signaler un bug rencontré avec le SVG
+labels: ["bug"]
+projects: ["HiAbdounour/SoftVertexGenerator"]
+body:
+  - type: input
+    id: goal
+    attributes:
+      label: Objectif recherché
+      description: Décrivez en quelques lignes ce que vous souhaitiez réaliser.
+    validations:
+      required: true
+  - type: textarea
+    id: actions
+    attributes:
+      label: Actions réalisées
+      description: Décrivez les actions que vous avez réalisées
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Résultats
+      description: |
+        Décrivez le résultat que vous avez obtenu.
+        Votre texte doit aussi montrer en quoi le résultat diffère de l'objectif recherché.
+    validations:
+      required: true
+  - type: textarea
+    id: xml
+    attributes:
+      label: Fichier XML
+      description: |
+        Si vous souhaitez partager le fichier XML utilisé lors de la génération,
+        copiez-coller votre code XML en-dessous.
+      placeholder: Champ optionnel (copiez-coller le contenu du fichier .xml)
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Remarques
+      description: Ajoutez toute autre information supplémentaire que vous estimez utiles pour résoudre le bug
+      placeholder: Champ optionnel
+    validations:
+      required: false

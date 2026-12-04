@@ -1,5 +1,5 @@
 > **Signaler un bug**
-*À utiliser pour signaler un bug rencontré avec le SVG. Label : bug*
+*. Label : bug*
 
 ## Objectif recherché
 <!-- décrivez ce que vous vouliez faire -->
