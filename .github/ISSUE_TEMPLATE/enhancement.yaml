@@ -1,0 +1,39 @@
+name: "Nouvelle fonctionnalité / Amélioration"
+description: "À utiliser pour demander l'ajout d'une nouvelle fonctionnalité ou une amélioration du SVG."
+labels: ["enhancement"]
+projects: ["HiAbdounour/SoftVertexGenerator"]
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: En bref
+      description: Résumez en quelques mots votre idée
+    validations:
+      required: true
+  - type: dropdown
+    id: select
+    attributes:
+      label: Votre idée est
+      multiple: false
+      options:
+        - une amélioration d'une fonctionnalité déjà existante
+        - l'ajout d'une nouvelle fonctionnalité
+  - type: textarea
+    id: detailed
+    attributes:
+      label: Description complète
+      description: |
+        Expliquez en détail votre idée.
+        Assurez-vous d'expliciter votre idée et expliquer en quoi elle serait utile au SVG.
+        Si vous avez des croquis ou réfléchi à des façons de faire, détaillez si besoin dans la discussion.
+    validations:
+      required: false
+  - type: textarea
+    id: xml
+    attributes:
+      label: Exemple de fichier XML
+      description: |
+        Si vous souhaitez partager un exemple de fichier XML (avec les tags et attributs qui devraient être ajoutés)
+        vous puvez le faire ici en copiant-collant le contenu du fichier .xml ci-dessous.
+    validations:
+      required: false

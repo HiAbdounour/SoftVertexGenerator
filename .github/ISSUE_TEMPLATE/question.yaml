@@ -1,0 +1,12 @@
+name: "Question"
+description: |
+  "Il est fortement recommandé d'utiliser le serveur Discord d'IDFMwiki (canal de FAQ avec tag SVG) plutôt que de passer par GitHub"
+labels: ["question"]
+projects: ["HiAbdounour/SoftVertexGenerator"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Posez votre question
+    validations:
+      required: true
