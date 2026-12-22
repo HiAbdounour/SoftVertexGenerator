@@ -1,12 +1,13 @@
 import requests
 import warnings
+import os
 
 def search_file(target:str)-> str|None:
     """
     Effectue une requête HTTP pour découvrir le nom du fichier du logo hébergé sur
     l'IDFMwiki
 
-    On considère le nom du fichier de la forme Fichier:logoXXXX.png où XXXX est le nom/numéro de la ligne
+    On considère le nom du fichier de la forme Fichier:logoXXXX.png où XXXX est le nom/numéro de la ligne (et XXXX = target)
     """
     TARGET = f"https://idfmwiki.miraheze.org/wiki/Fichier:logo{target}.png"
 
@@ -37,15 +38,38 @@ def search_file(target:str)-> str|None:
         warnings.warn(f"Request issue for line {target} : Something wrong happened while looking for the file name.",ResourceWarning)
         return None
 
-def download_file(target:str):
+def download_file(url:str):
     """
     Télécharge une image (en l'occurrence un logo) dans le dossier cache/
-    target est une URL bien construite
+    url est une URL bien construite
     """
     try:
-        img_data = requests.get(target,headers={"User-Agent":"curl/8.23.0"}).content
-        with open(f"../cache/{target.split(':')[-1]}",'wb') as file:
+        img_data = requests.get(url,headers={"User-Agent":"curl/8.23.0"}).content
+        with open(f"../cache/{url.split(':')[-1]}",'wb') as file:
             file.write(img_data)
     except:
-        warnings.warn(f"Download issue for line {target} : An error occured while downloading the logo. No logo download then.",ImportWarning)
+        warnings.warn(f"Download issue : The request for {url} ends with an issue. No logo download then.",ImportWarning)
 
+def lookcache(target:str)-> bool:
+    """
+    Cherche si le fichier du logo est déjà présent dans le cache (pour éviter les imports multiples du même fichier)
+    et renvoie True si c'est le cas
+
+    On considère le nom du fichier de la forme Fichier:logoXXXX.png où XXXX est le nom/numéro de la ligne (et XXXX = target)
+    """
+    return os.path.isfile(os.path.join("../cache",f"logo{target}.png"))
+
+def trashcache()-> bool:
+    """
+    Vide le contenu du dossier cache/ après une exécution
+    Renvoie True si le vidage a été correctement effectué
+    """
+    try:
+        for file in os.listdir("../cache"):
+            path = os.path.join("../cache",file)
+            if os.path.isfile(path):
+                os.remove(path)
+        return True
+    except:
+        warnings.warn("Empty cache issue : Some cached files could not be deleted.",UserWarning)
+        return False
