@@ -2,6 +2,40 @@ import requests
 import warnings
 import os
 
+## LA FONCTION "API"
+def api_correspondance(line:str):
+    """
+    ATTENTION !
+    On considère le nom du fichier sur l'IDFMwiki de la forme Fichier:logoXXXX.png
+    où XXXX est le nom/numéro de la ligne (et XXXX = line)
+
+    S'occupe de construire la partie du SVG propre aux correspondances
+
+    RAPPEL !
+    Si un problème a lieu, une erreur n'est pas levée, le code continue normalement
+    Seul un warning est présenté.
+    """
+    # Premier essai : le fichier est-il dans le cache ?
+    if lookcache(line):
+        pass # OK: fichier dans le cache
+
+    # Second essai : téléchargement du fichier depuis l'IDFMwiki
+    else:
+        target_url = search_file(line)
+        if target_url is None:
+            warnings.warn("WARNING : Some correspondances are missing !",UserWarning)
+            return ""
+        else:
+            if not(download_file(target_url)):
+                warnings.warn("WARNING : Some correspondances are missing !",UserWarning)
+                return ""
+
+    # Le logo a été trouvé
+    LOGO = f"logo{line}.png"
+    # là on construit le texte et on le renvoie !
+
+##fin
+
 def search_file(target:str)-> str|None:
     """
     Effectue une requête HTTP pour découvrir le nom du fichier du logo hébergé sur
@@ -42,20 +76,23 @@ def download_file(url:str):
     """
     Télécharge une image (en l'occurrence un logo) dans le dossier cache/
     url est une URL bien construite
+    Renvoie True si le téléchargement s'est bien effectué
     """
     try:
         img_data = requests.get(url,headers={"User-Agent":"curl/8.23.0"}).content
         with open(f"../cache/{url.split(':')[-1]}",'wb') as file:
             file.write(img_data)
+        return True
     except:
         warnings.warn(f"Download issue : The request for {url} ends with an issue. No logo download then.",ImportWarning)
+        return False
 
 def lookcache(target:str)-> bool:
     """
     Cherche si le fichier du logo est déjà présent dans le cache (pour éviter les imports multiples du même fichier)
     et renvoie True si c'est le cas
 
-    On considère le nom du fichier de la forme Fichier:logoXXXX.png où XXXX est le nom/numéro de la ligne (et XXXX = target)
+    On considère le nom du fichier de la forme logoXXXX.png où XXXX est le nom/numéro de la ligne (et XXXX = target)
     """
     return os.path.isfile(os.path.join("../cache",f"logo{target}.png"))
 
