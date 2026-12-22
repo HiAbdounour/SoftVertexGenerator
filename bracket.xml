@@ -29,6 +29,10 @@
 				<stop terminus='true' curz='start'>
 					<name>Limais</name>
 					<wikiref>Accueil</wikiref>
+					<correspondances>
+						<corr>BUS</corr>
+						<corr note="Ligne de bus 1201">1201</corr>
+					</correspondances>
 				</stop>
 				<stop>
 					<name>Queretz</name>
