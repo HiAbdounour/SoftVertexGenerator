@@ -1,3 +1,4 @@
+from typing import Any
 import requests
 import warnings
 warnings.simplefilter('always')
@@ -5,7 +6,21 @@ warnings.formatwarning = lambda message, category, filename, lineno, line=None: 
 import os
 
 ## LA FONCTION "API"
-def api_correspondance(line:str|None,cxd:int,cy:int):
+def api_correspondance(listcorr:Any,cxd:int,cy:int):
+    """
+    
+    """
+    # listcorr est un Element[str] mais j'arrive pas à faire du typing dessus...
+    BUILD = ""
+    dx = 0
+    for item in listcorr:
+        B = one_file(item.text,cxd+dx,cy)
+        dx+=30
+        BUILD = BUILD+B
+    return BUILD
+##fin
+
+def one_file(line,cxd:int,cy:int):
     """
     ATTENTION !
     On considère le nom du fichier sur l'IDFMwiki de la forme Fichier:logoXXXX.png
@@ -15,7 +30,7 @@ def api_correspondance(line:str|None,cxd:int,cy:int):
 
     RAPPEL !
     Si un problème a lieu, une erreur n'est pas levée, le code continue normalement
-    Seul un warning est présenté.
+    Seul un warning est présenté.    
     """
     # Fast checking
     if line is None:
@@ -38,8 +53,9 @@ def api_correspondance(line:str|None,cxd:int,cy:int):
 
     # Le logo a été trouvé
     LOGO = f"cache/logo{line}.png"
-    return f'<image x="{cxd}" y="{cy+6}" href="{LOGO}" width="100" height="45"/>\n'
-##fin
+    return f'<image x="{cxd-10}" y="{cy+10}" href="{LOGO}" width="40" height="18"/>\n'
+
+####
 
 def search_file(target:str)-> str|None:
     """
