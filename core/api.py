@@ -3,7 +3,7 @@ import warnings
 import os
 
 ## LA FONCTION "API"
-def api_correspondance(line:str):
+def api_correspondance(line:str|None,cxd:int,cy:int):
     """
     ATTENTION !
     On considère le nom du fichier sur l'IDFMwiki de la forme Fichier:logoXXXX.png
@@ -15,6 +15,10 @@ def api_correspondance(line:str):
     Si un problème a lieu, une erreur n'est pas levée, le code continue normalement
     Seul un warning est présenté.
     """
+    # Fast checking
+    if line is None:
+        return ""
+
     # Premier essai : le fichier est-il dans le cache ?
     if lookcache(line):
         pass # OK: fichier dans le cache
@@ -32,14 +36,13 @@ def api_correspondance(line:str):
 
     # Le logo a été trouvé
     LOGO = f"logo{line}.png"
-    # là on construit le texte et on le renvoie !
+    return f'<image x="{cxd}" y="{cy+6}" href="{LOGO}" width="100" height="45"/>\n'
 
 ##fin
 
 def search_file(target:str)-> str|None:
     """
-    Effectue une requête HTTP pour découvrir le nom du fichier du logo hébergé sur
-    l'IDFMwiki
+    Effectue une requête HTTP pour découvrir le nom du fichier du logo hébergé sur l'IDFMwiki
 
     On considère le nom du fichier de la forme Fichier:logoXXXX.png où XXXX est le nom/numéro de la ligne (et XXXX = target)
     """

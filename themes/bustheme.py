@@ -5,6 +5,7 @@ Le thème utilisé pour les lignes de bus.
 from typing import Literal
 from xml.etree.ElementTree import Element
 from core.utils import xml_characters
+from core.api import api_correspondance
 
 def closed(cx:int,cy:int):
     """
@@ -306,6 +307,12 @@ def unibranch_generator(branch:Element[str],clr:str,dx:int,j:int,dTEXT:int,force
         else:
             BUILD = BUILD + unidirectional_stop(i,j,dx,uni,closed_stop)
         BUILD = BUILD + '\n' + stop_name(i,j,TEXT_STEP,stopx_name,stopx_ref,term,stopx_note)
+
+        corr = stopx.find(".//correspondances")
+        if corr is not None:
+            for item in corr:
+                extra = api_correspondance(corr.text,i+TEXT_STEP,j)
+                BUILD = BUILD + extra # le "\n" est déjà dans extra
 
         j+=50
 
