@@ -36,3 +36,16 @@ def search_file(target:str)-> str|None:
     except:
         warnings.warn(f"Request issue for line {target} : Something wrong happened while looking for the file name.",ResourceWarning)
         return None
+
+def download_file(target:str):
+    """
+    Télécharge une image (en l'occurrence un logo) dans le dossier cache/
+    target est une URL bien construite
+    """
+    try:
+        img_data = requests.get(target,headers={"User-Agent":"curl/8.23.0"}).content
+        with open(f"../cache/{target.split(':')[-1]}",'wb') as file:
+            file.write(img_data)
+    except:
+        warnings.warn(f"Download issue for line {target} : An error occured while downloading the logo. No logo download then.",ImportWarning)
+
