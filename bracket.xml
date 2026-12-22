@@ -30,8 +30,9 @@
 					<name>Limais</name>
 					<wikiref>Accueil</wikiref>
 					<correspondances>
-						<corr>BUS</corr>
+						<corr short="true">Bus</corr>
 						<corr note="Ligne de bus 1201">1201</corr>
+						<corr note="Ligne de bus 4601">4601</corr>
 					</correspondances>
 				</stop>
 				<stop>
@@ -111,6 +112,11 @@
 					<name>Ménopolis Centre</name>
 					<wikiref>Accueil</wikiref>
 					<note>C'est une grosse gare !</note>
+					<correspondances>
+						<corr short="true">Bus</corr>
+						<corr note="Ligne de bus 4601">4601</corr>
+						<corr note="Ligne de bus 5410">5410</corr>
+					</correspondances>
 				</stop>
 				<stop terminus='true' curz='end'>
 					<name>Arnoville – Ménopolis</name>
