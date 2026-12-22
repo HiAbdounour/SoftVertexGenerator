@@ -15,7 +15,7 @@ def api_correspondance(listcorr:Any,cxd:int,cy:int):
     dx = 0
     for item in listcorr:
         B = one_file(item.text,cxd+dx,cy)
-        dx+=30
+        dx+=30 if item.get('short')=='true' else 40
         BUILD = BUILD+B
     return BUILD
 ##fin
