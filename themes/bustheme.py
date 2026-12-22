@@ -311,7 +311,7 @@ def unibranch_generator(branch:Element[str],clr:str,dx:int,j:int,dTEXT:int,force
         corr = stopx.find(".//correspondances")
         if corr is not None:
             for item in corr:
-                extra = api_correspondance(corr.text,i+TEXT_STEP,j)
+                extra = api_correspondance(item.text,i+TEXT_STEP,j)
                 BUILD = BUILD + extra # le "\n" est déjà dans extra
 
         j+=50

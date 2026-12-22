@@ -1,5 +1,7 @@
 import requests
 import warnings
+warnings.simplefilter('always')
+warnings.formatwarning = lambda message, category, filename, lineno, line=None: (f"{category.__name__} : {message}\n\n")
 import os
 
 ## LA FONCTION "API"
@@ -35,9 +37,8 @@ def api_correspondance(line:str|None,cxd:int,cy:int):
                 return ""
 
     # Le logo a été trouvé
-    LOGO = f"logo{line}.png"
+    LOGO = f"cache/logo{line}.png"
     return f'<image x="{cxd}" y="{cy+6}" href="{LOGO}" width="100" height="45"/>\n'
-
 ##fin
 
 def search_file(target:str)-> str|None:
@@ -66,7 +67,7 @@ def search_file(target:str)-> str|None:
         reallink = rawlink[len('  content="'):]
         reallink = reallink[:-3] # retire ce truc : ">\n
 
-        if '<p>Aucun fichier de ce nom n’existe.\n</p>' in reallink:
+        if 'NoBG_logo_wiki.png' in reallink:
             warnings.warn(f"Not found logo for line {target} : make sure you correctly spelled your target.",ResourceWarning)
             return None
         else:
@@ -82,12 +83,14 @@ def download_file(url:str):
     Renvoie True si le téléchargement s'est bien effectué
     """
     try:
-        img_data = requests.get(url,headers={"User-Agent":"curl/8.23.0"}).content
-        with open(f"../cache/{url.split(':')[-1]}",'wb') as file:
+        img_data = requests.get(url,headers={"User-Agent":"curl/8.23.0"},stream=True,timeout=15).content
+        filename = url.split(':')[-1].split('/')[-1]
+        with open(f"cache/{filename}",'wb') as file:
             file.write(img_data)
         return True
-    except:
-        warnings.warn(f"Download issue : The request for {url} ends with an issue. No logo download then.",ImportWarning)
+    except Exception as err:
+        warnings.warn(f"Download issue : The request for {url} ends with an issue. No logo download then.\n{" ".join(err.args)}",
+                      ImportWarning)
         return False
 
 def lookcache(target:str)-> bool:
@@ -97,7 +100,7 @@ def lookcache(target:str)-> bool:
 
     On considère le nom du fichier de la forme logoXXXX.png où XXXX est le nom/numéro de la ligne (et XXXX = target)
     """
-    return os.path.isfile(os.path.join("../cache",f"logo{target}.png"))
+    return os.path.isfile(os.path.join("cache",f"logo{target}.png"))
 
 def trashcache()-> bool:
     """
@@ -105,8 +108,8 @@ def trashcache()-> bool:
     Renvoie True si le vidage a été correctement effectué
     """
     try:
-        for file in os.listdir("../cache"):
-            path = os.path.join("../cache",file)
+        for file in os.listdir("cache"):
+            path = os.path.join("cache",file)
             if os.path.isfile(path):
                 os.remove(path)
         return True
